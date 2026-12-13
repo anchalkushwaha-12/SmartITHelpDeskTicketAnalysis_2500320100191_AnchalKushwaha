@@ -1,0 +1,5 @@
+sla_policy_id,priority,response_target_mins,resolution_target_hrs,business_hours_only,escalation_threshold_pct
+SLA-P1,P1 - Critical,15,4.0,N,75
+SLA-P2,P2 - High,30,8.0,N,80
+SLA-P3,P3 - Medium,120,24.0,Y,85
+SLA-P4,P4 - Low,240,72.0,Y,90

@@ -1,0 +1,177 @@
+// =============================================================================
+// DAX Measures for Smart IT Help-Desk Ticket Analysis & SLA Monitoring
+// Model Tables:
+//   FACT_TICKETS      (data/clean/tickets.csv)
+//   FACT_ESCALATIONS  (data/clean/ticket_escalations.csv)
+//   DIM_DEPARTMENT    (data/clean/departments.csv)
+//   DIM_CATEGORY      (data/clean/categories.csv)
+//   DIM_SLA_POLICY    (data/clean/sla_policies.csv)
+//   DIM_AGENT         (data/clean/agents.csv)
+//   DIM_DATE          (Generated Calendar Table linked to created_at[Date])
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// 1. Core Volume & Backlog Measures
+// -----------------------------------------------------------------------------
+Total Tickets =
+COUNTROWS(FACT_TICKETS)
+
+Completed Tickets =
+CALCULATE(
+    COUNTROWS(FACT_TICKETS),
+    FACT_TICKETS[status] IN { "Resolved", "Closed" }
+)
+
+Active Backlog Tickets =
+CALCULATE(
+    COUNTROWS(FACT_TICKETS),
+    FACT_TICKETS[status] IN { "Open", "In Progress", "Pending Vendor" }
+)
+
+SLA Evaluated Tickets =
+CALCULATE(
+    COUNTROWS(FACT_TICKETS),
+    FACT_TICKETS[sla_breach_flag] IN { "Y", "N" }
+)
+
+// -----------------------------------------------------------------------------
+// 2. Primary SLA Outcome & Compliance Measures (Zero-Division Safe)
+// -----------------------------------------------------------------------------
+SLA Breached Count =
+CALCULATE(
+    COUNTROWS(FACT_TICKETS),
+    FACT_TICKETS[sla_breach_flag] = "Y"
+)
+
+SLA Breach Rate % =
+DIVIDE(
+    [SLA Breached Count],
+    [SLA Evaluated Tickets],
+    BLANK()
+)
+
+SLA Resolution Compliance % =
+VAR MetCount =
+    CALCULATE(
+        COUNTROWS(FACT_TICKETS),
+        FACT_TICKETS[sla_resolution_met] = "Y"
+    )
+VAR EvalCount =
+    CALCULATE(
+        COUNTROWS(FACT_TICKETS),
+        FACT_TICKETS[sla_resolution_met] IN { "Y", "N" }
+    )
+RETURN
+DIVIDE(MetCount, EvalCount, BLANK())
+
+SLA First-Response Compliance % =
+VAR RespMet =
+    CALCULATE(
+        COUNTROWS(FACT_TICKETS),
+        FACT_TICKETS[sla_response_met] = "Y"
+    )
+VAR RespEval =
+    CALCULATE(
+        COUNTROWS(FACT_TICKETS),
+        FACT_TICKETS[sla_response_met] IN { "Y", "N" }
+    )
+RETURN
+DIVIDE(RespMet, RespEval, BLANK())
+
+// -----------------------------------------------------------------------------
+// 3. Operational Duration & Quality Measures
+// -----------------------------------------------------------------------------
+Avg Resolution Time (Hrs) =
+CALCULATE(
+    AVERAGE(FACT_TICKETS[resolution_time_hrs]),
+    NOT(ISBLANK(FACT_TICKETS[resolution_time_hrs]))
+)
+
+Median Resolution Time (Hrs) =
+CALCULATE(
+    MEDIAN(FACT_TICKETS[resolution_time_hrs]),
+    NOT(ISBLANK(FACT_TICKETS[resolution_time_hrs]))
+)
+
+Avg First Response (Mins) =
+CALCULATE(
+    AVERAGE(FACT_TICKETS[first_response_mins]),
+    NOT(ISBLANK(FACT_TICKETS[first_response_mins]))
+)
+
+First Contact Resolution Rate % =
+VAR FCRMet =
+    CALCULATE(
+        COUNTROWS(FACT_TICKETS),
+        FACT_TICKETS[first_contact_resolution] = "Y"
+    )
+VAR FCREval =
+    CALCULATE(
+        COUNTROWS(FACT_TICKETS),
+        FACT_TICKETS[first_contact_resolution] IN { "Y", "N" }
+    )
+RETURN
+DIVIDE(FCRMet, FCREval, BLANK())
+
+Escalation Rate % =
+VAR EscalatedTickets = DISTINCTCOUNT(FACT_ESCALATIONS[ticket_id])
+RETURN
+DIVIDE(EscalatedTickets, [Total Tickets], BLANK())
+
+Reopen Rate % =
+VAR ReopenedCount =
+    CALCULATE(
+        COUNTROWS(FACT_TICKETS),
+        FACT_TICKETS[reopened_flag] = "Y",
+        FACT_TICKETS[status] IN { "Resolved", "Closed" }
+    )
+RETURN
+DIVIDE(ReopenedCount, [Completed Tickets], BLANK())
+
+Avg CSAT Score =
+CALCULATE(
+    AVERAGE(FACT_TICKETS[csat_score]),
+    NOT(ISBLANK(FACT_TICKETS[csat_score]))
+)
+
+// -----------------------------------------------------------------------------
+// 4. Time-Intelligence Measures (Previous Period & MoM Growth %)
+// -----------------------------------------------------------------------------
+Previous Month Tickets =
+CALCULATE(
+    [Total Tickets],
+    PREVIOUSMONTH(DIM_DATE[Date])
+)
+
+MoM Ticket Growth % =
+VAR Prev = [Previous Month Tickets]
+RETURN
+DIVIDE([Total Tickets] - Prev, Prev, BLANK())
+
+Previous Month SLA Breach Rate % =
+CALCULATE(
+    [SLA Breach Rate %],
+    PREVIOUSMONTH(DIM_DATE[Date])
+)
+
+MoM Breach Rate Delta (pp) =
+[SLA Breach Rate %] - [Previous Month SLA Breach Rate %]
+
+// -----------------------------------------------------------------------------
+// 5. Category Share & Conditional Formatting Helper
+// -----------------------------------------------------------------------------
+Category Share % =
+DIVIDE(
+    [Total Tickets],
+    CALCULATE([Total Tickets], ALL(DIM_CATEGORY)),
+    BLANK()
+)
+
+SLA Breach Risk Band =
+SWITCH(
+    TRUE(),
+    ISBLANK([SLA Breach Rate %]), "N/A",
+    [SLA Breach Rate %] >= 0.25, "Critical (>=25%)",
+    [SLA Breach Rate %] >= 0.15, "Elevated (15-25%)",
+    "Healthy (<15%)"
+)

@@ -1,0 +1,35 @@
+{
+  "tickets": {
+    "original_row_count": 15120,
+    "cleaned_row_count": 14985,
+    "duplicates_removed": 120,
+    "missing_values_remediated_or_preserved": 240,
+    "invalid_values_corrected_or_nulled": 1170,
+    "records_retained_legitimate_nulls": 1989,
+    "records_excluded": 135,
+    "exclusion_reasons": {
+      "duplicate_ticket_records": 120,
+      "orphan_department_id": 15
+    }
+  },
+  "ticket_escalations": {
+    "original_row_count": 5296,
+    "cleaned_row_count": 5282,
+    "records_excluded": 14,
+    "exclusion_reasons": {
+      "orphan_ticket_or_agent_fk": 14
+    }
+  },
+  "categories": {
+    "original_row_count": 12,
+    "cleaned_row_count": 12,
+    "labels_standardized": 2
+  },
+  "referential_integrity_check": {
+    "orphan_departments_remaining": 0,
+    "orphan_categories_remaining": 0,
+    "orphan_sla_policies_remaining": 0,
+    "orphan_non_null_agents_remaining": 0,
+    "orphan_escalation_tickets_remaining": 0
+  }
+}

@@ -1,0 +1,13 @@
+category_id,category_name,subcategory_name,default_team,complexity_weight
+CAT-01,Hardware,Laptop/Desktop Issue,L2 Desktop Ops,1.3
+CAT-02,Hardware,Peripheral/Printer,L1 Service Desk,1.0
+CAT-03,Software,OS & Patch Failure,L2 Desktop Ops,1.45
+CAT-04,Software,Enterprise App Bug,L2 Desktop Ops,1.6
+CAT-05,Software,License & Provisioning,L1 Service Desk,0.9
+CAT-06,Network & VPN,VPN Connectivity,L2 Network Ops,1.75
+CAT-07,Network & VPN,Wi-Fi / LAN Outage,L2 Network Ops,1.95
+CAT-08,Access & Identity,SSO / MFA Lockout,L2 IAM Team,0.85
+CAT-09,Access & Identity,Role & Permission Request,L2 IAM Team,0.95
+CAT-10,Cloud & Infrastructure,VM / Server Down,L3 Cloud SRE,2.45
+CAT-11,Cloud & Infrastructure,Database Slowdown,L3 Cloud SRE,2.3
+CAT-12,Software,Email & Collaboration,L1 Service Desk,1.05

@@ -1,0 +1,55 @@
+Table Name,Column Name,Data Type,Key / Nullability,Description,Example Value,Validation Rule
+departments,department_id,VARCHAR(10),PK; NOT NULL,Unique department identifier,DEPT-01,Must match pattern DEPT-XX and be unique
+departments,department_name,VARCHAR(50),NOT NULL,Official corporate department name,Engineering,Non-empty standardized string
+departments,business_unit,VARCHAR(30),NOT NULL,High-level organizational grouping,Core Tech,"In {Core Tech, Operations, Commercial, Corporate}"
+departments,location_city,VARCHAR(30),NOT NULL,Primary Indian hub city for the department,Bengaluru,"In {Bengaluru, Hyderabad, Pune, Gurugram, Mumbai, Chennai}"
+departments,criticality_tier,VARCHAR(10),NOT NULL,Business impact criticality classification,Tier 1,"In {Tier 1, Tier 2, Tier 3}"
+departments,headcount,INTEGER,NOT NULL,Total active employees in the department,1200,Integer > 0
+categories,category_id,VARCHAR(10),PK; NOT NULL,Unique IT service category identifier,CAT-01,Must match pattern CAT-XX and be unique
+categories,category_name,VARCHAR(40),NOT NULL,Top-level IT support category,Hardware,"In {Hardware, Software, Network & VPN, Access & Identity, Cloud & Infrastructure}"
+categories,subcategory_name,VARCHAR(50),NOT NULL,Detailed issue subcategory,Laptop/Desktop Issue,Non-empty standardized string
+categories,default_team,VARCHAR(30),NOT NULL,Default owning support team for routing,L2 Desktop Ops,"In {L1 Service Desk, L2 Desktop Ops, L2 Network Ops, L2 IAM Team, L3 Cloud SRE}"
+categories,complexity_weight,DECIMAL(4,2),NOT NULL,Relative technical complexity multiplier,1.30,Numeric between 0.50 and 3.00
+sla_policies,sla_policy_id,VARCHAR(10),PK; NOT NULL,Unique SLA policy identifier,SLA-P1,Must match pattern SLA-PX and be unique
+sla_policies,priority,VARCHAR(20),NOT NULL,Ticket urgency/impact priority label,P1 - Critical,"In {P1 - Critical, P2 - High, P3 - Medium, P4 - Low}"
+sla_policies,response_target_mins,INTEGER,NOT NULL,Contractual maximum first-response time in minutes,15,Integer > 0
+sla_policies,resolution_target_hrs,DECIMAL(5,1),NOT NULL,Contractual maximum resolution time in hours,4.0,Numeric > 0
+sla_policies,business_hours_only,CHAR(1),NOT NULL,Whether SLA clock pauses outside business hours,N,"In {Y, N}"
+sla_policies,escalation_threshold_pct,INTEGER,NOT NULL,Elapsed SLA percentage triggering escalation alert,75,Integer between 50 and 100
+agents,agent_id,VARCHAR(10),PK; NOT NULL,Unique synthetic support agent identifier,AGT-001,Must match pattern AGT-XXX and be unique
+agents,agent_name,VARCHAR(60),NOT NULL,Synthetic support analyst name (no real PII),Aarav Sharma,Non-empty string
+agents,support_tier,VARCHAR(5),NOT NULL,Service desk escalation tier,L1,"In {L1, L2, L3}"
+agents,primary_team,VARCHAR(30),NOT NULL,Assigned specialist support queue,L1 Service Desk,"In {L1 Service Desk, L2 Desktop Ops, L2 Network Ops, L2 IAM Team, L3 Cloud SRE}"
+agents,shift_window,VARCHAR(25),NOT NULL,Assigned 8-hour operational shift window,General (09-17),"In {Morning (06-14), General (09-17), Evening (14-22), Night (22-06)}"
+agents,experience_years,DECIMAL(4,1),NOT NULL,Years of IT support experience,2.1,Numeric >= 0.0 and <= 30.0
+agents,certification_level,VARCHAR(20),NOT NULL,ITIL/technical certification tier,Foundational,"In {Foundational, Intermediate, Expert}"
+agents,is_active,CHAR(1),NOT NULL,Whether the agent is currently active,Y,"In {Y, N}"
+tickets,ticket_id,VARCHAR(20),PK; NOT NULL,Unique help-desk ticket identifier,TKT-2024-00001,Unique across cleaned fact table; deduplicated by latest valid record
+tickets,created_at,TIMESTAMP,NOT NULL,Ticket submission timestamp (ISO-8601),2024-01-01 09:14:22,Valid timestamp between 2024-01-01 and 2025-12-31
+tickets,first_response_at,TIMESTAMP,NULLABLE,Timestamp of first meaningful agent response,2024-01-01 09:28:10,NULL only for unresponded Open tickets; else >= created_at
+tickets,resolved_at,TIMESTAMP,NULLABLE,Timestamp when technical resolution was delivered,2024-01-01 12:40:00,NULL for Open/In Progress/Pending Vendor/Cancelled; else >= created_at
+tickets,closed_at,TIMESTAMP,NULLABLE,Timestamp when ticket was formally closed,2024-01-01 18:10:00,Populated only when status = Closed; >= resolved_at
+tickets,department_id,VARCHAR(10),FK -> departments; NULLABLE after quarantine,Submitting employee department ID,DEPT-01,Must exist in departments.department_id (or UNKNOWN if quarantined)
+tickets,category_id,VARCHAR(10),FK -> categories; NOT NULL,Assigned service category ID,CAT-01,Must exist in categories.category_id
+tickets,sla_policy_id,VARCHAR(10),FK -> sla_policies; NOT NULL,Applicable SLA policy ID,SLA-P2,Must exist in sla_policies.sla_policy_id
+tickets,agent_id,VARCHAR(10),FK -> agents; NULLABLE,Assigned support agent ID,AGT-015,Must exist in agents.agent_id or be NULL (unassigned Open / invalid FK cleared)
+tickets,priority,VARCHAR(20),NOT NULL,Standardized ticket priority level,P2 - High,"In {P1 - Critical, P2 - High, P3 - Medium, P4 - Low}; recoverable from sla_policy_id"
+tickets,channel,VARCHAR(25),NOT NULL,Intake channel used by employee,Self-Service Portal,"In {Self-Service Portal, Email, Phone, Teams/Slack Bot, Walk-in, Unknown}"
+tickets,status,VARCHAR(20),NOT NULL,Current ticket lifecycle status,Closed,"In {Closed, Resolved, In Progress, Pending Vendor, Open, Cancelled, Unknown}"
+tickets,first_response_mins,DECIMAL(8,2),NULLABLE,Elapsed minutes from created_at to first_response_at,13.80,NULL if unresponded; else >= 0 and <= 10080
+tickets,resolution_time_hrs,DECIMAL(8,2),NULLABLE,Elapsed hours from created_at to resolved_at,3.43,NULL if unresolved/cancelled; else > 0 and <= 2160
+tickets,sla_response_met,CHAR(1),NULLABLE,Whether first response met SLA target,Y,"In {Y, N} when responded; NULL if unresponded"
+tickets,sla_resolution_met,CHAR(1),NULLABLE,Whether resolution met SLA target,Y,"In {Y, N} for Resolved/Closed; NULL for active/cancelled"
+tickets,sla_breach_flag,CHAR(1),NULLABLE,Overall breach indicator (Y if response OR resolution breached),N,"In {Y, N} for Resolved/Closed; NULL for active/cancelled"
+tickets,first_contact_resolution,CHAR(1),NULLABLE,Whether ticket was resolved on first touch without reassignment,Y,"In {Y, N} for Resolved/Closed; NULL for active/cancelled"
+tickets,reopened_flag,CHAR(1),NOT NULL,Whether ticket was reopened after initial resolution,N,"In {Y, N}"
+tickets,reassignment_count,INTEGER,NOT NULL,Number of queue/agent reassignments,0,Integer >= 0 and <= 20
+tickets,csat_score,INTEGER,NULLABLE,Post-resolution customer satisfaction rating (1-5),5,Integer in {1, 2, 3, 4, 5} or NULL if not surveyed/unresolved
+ticket_escalations,escalation_id,VARCHAR(20),PK; NOT NULL,Unique escalation event identifier,ESC-00001,Unique non-null identifier
+ticket_escalations,ticket_id,VARCHAR(20),FK -> tickets; NOT NULL,Parent ticket identifier,TKT-2024-00014,Must exist in cleaned tickets.ticket_id
+ticket_escalations,from_tier,VARCHAR(5),NOT NULL,Originating support tier prior to escalation,L1,"In {L1, L2}"
+ticket_escalations,to_tier,VARCHAR(5),NOT NULL,Receiving higher support tier,L2,"In {L2, L3} and > from_tier"
+ticket_escalations,escalated_at,TIMESTAMP,NOT NULL,Timestamp when escalation occurred,2024-01-01 11:05:12,Valid ISO timestamp >= parent created_at
+ticket_escalations,escalation_reason,VARCHAR(40),NOT NULL,Standardized operational reason for escalation,Technical Complexity,"In {Technical Complexity, Missing Permissions, SLA Risk, Vendor Dependency, Major Incident}"
+ticket_escalations,escalated_by_agent_id,VARCHAR(10),FK -> agents; NOT NULL,Agent who initiated the escalation,AGT-003,Must exist in agents.agent_id
+ticket_escalations,handoff_delay_mins,DECIMAL(6,1),NOT NULL,Queue waiting delay during tier handoff (minutes),34.5,Numeric >= 0.0

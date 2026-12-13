@@ -1,0 +1,11 @@
+issue_type,table_name,rows_injected,notes
+legitimate_unresolved_nulls,tickets,1995,Open/In Progress/Pending Vendor/Cancelled rows legitimately missing resolved_at and SLA resolution flags; must be retained as NULL.
+missing_non_key_fields,tickets,240,"channel=95, priority=75, reassignment_count=70"
+inconsistent_text_labels,"tickets, categories",312,310 ticket priority/channel casing/typo/space variations + 2 category_name variations
+invalid_categorical_values,tickets,45,Non-domain channel or status labels injected
+mixed_date_formats,tickets,260,"created_at formatted as DD/MM/YYYY, MM-DD-YYYY, or YYYY/MM/DD instead of ISO"
+negative_durations_and_inverted_dates,tickets,65,Inverted resolved_at < created_at or negative first_response_mins
+impossible_numeric_outliers,tickets,55,"Out-of-range CSAT (0,9,-1), reassignment_count (-2,99), or extreme resolution_time_hrs (>=5000h)"
+orphan_foreign_keys,"tickets, ticket_escalations",40,"DEPT-99=15, AGT-999=15, orphan escalations=10"
+inconsistent_flag_encodings,tickets,420,"Mixed Yes/No/1/0/True/False/y/n encodings across SLA, FCR, and reopened flags"
+duplicate_ticket_records,tickets,120,"exact_duplicates=60, conflicting_id_duplicates=60"

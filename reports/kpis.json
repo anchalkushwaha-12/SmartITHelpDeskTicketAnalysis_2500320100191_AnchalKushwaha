@@ -1,0 +1,179 @@
+{
+  "metadata": {
+    "dataset_type": "synthetic",
+    "date_range_start": "2024-01-01",
+    "date_range_end": "2025-12-31",
+    "total_escalations": 5282
+  },
+  "core_kpis": {
+    "total_tickets": 14985,
+    "completed_tickets": 12974,
+    "active_backlog_tickets": 1666,
+    "cancelled_tickets": 323,
+    "sla_evaluated_tickets": 12923,
+    "sla_breached_count": 4687,
+    "sla_breach_rate_pct": 36.27,
+    "sla_resolution_compliance_pct": 73.96,
+    "sla_response_compliance_pct": 84.31,
+    "avg_resolution_time_hrs": 20.88,
+    "median_resolution_time_hrs": 16.2,
+    "avg_first_response_mins": 76.6,
+    "median_first_response_mins": 59.12,
+    "fcr_rate_pct": 55.79,
+    "escalation_rate_pct": 31.42,
+    "reopen_rate_pct": 4.7,
+    "avg_csat_score": 4.06,
+    "csat_survey_responses": 8389,
+    "top_category_name": "Software",
+    "top_category_count": 5811,
+    "top_category_share_pct": 38.78,
+    "latest_month": "2025-12",
+    "latest_month_tickets": 576,
+    "latest_mom_volume_change_pct": -17.0,
+    "peak_month": "2025-07",
+    "peak_month_tickets": 748,
+    "peak_month_breach_rate_pct": 42.35
+  },
+  "segment_breakdowns": {
+    "by_priority": {
+      "P1 - Critical": {
+        "total_tickets": 949,
+        "evaluated_sla_tickets": 817,
+        "breach_rate_pct": 69.28,
+        "avg_resolution_hrs": 5.76,
+        "median_resolution_hrs": 4.84,
+        "avg_first_response_mins": 12.59
+      },
+      "P2 - High": {
+        "total_tickets": 3027,
+        "evaluated_sla_tickets": 2603,
+        "breach_rate_pct": 64.04,
+        "avg_resolution_hrs": 9.3,
+        "median_resolution_hrs": 8.21,
+        "avg_first_response_mins": 24.23
+      },
+      "P3 - Medium": {
+        "total_tickets": 7088,
+        "evaluated_sla_tickets": 6128,
+        "breach_rate_pct": 31.51,
+        "avg_resolution_hrs": 18.44,
+        "median_resolution_hrs": 16.12,
+        "avg_first_response_mins": 74.34
+      },
+      "P4 - Low": {
+        "total_tickets": 3921,
+        "evaluated_sla_tickets": 3375,
+        "breach_rate_pct": 15.5,
+        "avg_resolution_hrs": 37.89,
+        "median_resolution_hrs": 33.14,
+        "avg_first_response_mins": 136.51
+      }
+    },
+    "by_category": {
+      "Access & Identity": {
+        "total_tickets": 3170,
+        "share_pct": 21.15,
+        "breach_rate_pct": 18.83,
+        "avg_resolution_hrs": 16.8,
+        "fcr_rate_pct": 63.04
+      },
+      "Cloud & Infrastructure": {
+        "total_tickets": 1191,
+        "share_pct": 7.95,
+        "breach_rate_pct": 76.45,
+        "avg_resolution_hrs": 25.03,
+        "fcr_rate_pct": 42.18
+      },
+      "Hardware": {
+        "total_tickets": 2520,
+        "share_pct": 16.82,
+        "breach_rate_pct": 29.78,
+        "avg_resolution_hrs": 18.88,
+        "fcr_rate_pct": 62.57
+      },
+      "Network & VPN": {
+        "total_tickets": 2293,
+        "share_pct": 15.3,
+        "breach_rate_pct": 57.55,
+        "avg_resolution_hrs": 25.04,
+        "fcr_rate_pct": 42.0
+      },
+      "Software": {
+        "total_tickets": 5811,
+        "share_pct": 38.78,
+        "breach_rate_pct": 31.82,
+        "avg_resolution_hrs": 21.44,
+        "fcr_rate_pct": 57.21
+      }
+    },
+    "by_channel": {
+      "Email": {
+        "total_tickets": 3733,
+        "breach_rate_pct": 51.87,
+        "avg_first_response_mins": 111.35
+      },
+      "Phone": {
+        "total_tickets": 2545,
+        "breach_rate_pct": 25.68,
+        "avg_first_response_mins": 43.76
+      },
+      "Self-Service Portal": {
+        "total_tickets": 5363,
+        "breach_rate_pct": 35.0,
+        "avg_first_response_mins": 77.34
+      },
+      "Teams/Slack Bot": {
+        "total_tickets": 2267,
+        "breach_rate_pct": 29.25,
+        "avg_first_response_mins": 65.72
+      },
+      "Unknown": {
+        "total_tickets": 118,
+        "breach_rate_pct": 38.68,
+        "avg_first_response_mins": 76.0
+      },
+      "Walk-in": {
+        "total_tickets": 959,
+        "breach_rate_pct": 27.38,
+        "avg_first_response_mins": 50.67
+      }
+    },
+    "by_reassignment_count": {
+      "0": {
+        "evaluated_tickets": 8660,
+        "breach_rate_pct": 29.4,
+        "avg_resolution_hrs": 18.88,
+        "avg_csat": 4.31
+      },
+      "1": {
+        "evaluated_tickets": 2621,
+        "breach_rate_pct": 45.78,
+        "avg_resolution_hrs": 23.07,
+        "avg_csat": 3.76
+      },
+      "2": {
+        "evaluated_tickets": 1135,
+        "breach_rate_pct": 57.53,
+        "avg_resolution_hrs": 26.87,
+        "avg_csat": 3.28
+      },
+      "3": {
+        "evaluated_tickets": 428,
+        "breach_rate_pct": 61.45,
+        "avg_resolution_hrs": 31.46,
+        "avg_csat": 3.25
+      }
+    }
+  },
+  "stretch_ml_baseline": {
+    "disclaimer": "STRETCH BASELINE: Describes statistical associations in synthetic data only; must NOT drive automated personnel or individual decisions.",
+    "model": "RandomForestClassifier (class_weight='balanced')",
+    "test_samples": 3201,
+    "positive_breach_rate_test_pct": 36.24,
+    "precision_breach": 0.795,
+    "recall_breach": 0.822,
+    "f1_breach": 0.808,
+    "roc_auc": 0.927,
+    "pr_auc": 0.903
+  }
+}

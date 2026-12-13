@@ -1,0 +1,25 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE & OS artifacts
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets & local Streamlit overrides
+.streamlit/secrets.toml
+*.env
+
+# Optional large Power BI binaries / temp logs
+*.pbix.bak
+*.log

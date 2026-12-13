@@ -1,0 +1,89 @@
+erDiagram
+    DIM_DATE {
+        NUMBER date_key PK
+        DATE full_date
+        NUMBER year_num
+        VARCHAR2 year_quarter
+        VARCHAR2 year_month
+        VARCHAR2 day_name
+        CHAR is_weekend
+    }
+    DIM_DEPARTMENT {
+        VARCHAR2 department_id PK
+        VARCHAR2 department_name
+        VARCHAR2 business_unit
+        VARCHAR2 location_city
+        VARCHAR2 criticality_tier
+        NUMBER headcount
+    }
+    DIM_CATEGORY {
+        VARCHAR2 category_id PK
+        VARCHAR2 category_name
+        VARCHAR2 subcategory_name
+        VARCHAR2 default_team
+        NUMBER complexity_weight
+    }
+    DIM_SLA_POLICY {
+        VARCHAR2 sla_policy_id PK
+        VARCHAR2 priority
+        NUMBER response_target_mins
+        NUMBER resolution_target_hrs
+        CHAR business_hours_only
+        NUMBER escalation_threshold_pct
+    }
+    DIM_AGENT {
+        VARCHAR2 agent_id PK
+        VARCHAR2 agent_name
+        VARCHAR2 support_tier
+        VARCHAR2 primary_team
+        VARCHAR2 shift_window
+        NUMBER experience_years
+        VARCHAR2 certification_level
+        CHAR is_active
+    }
+    FACT_TICKETS {
+        VARCHAR2 ticket_id PK
+        TIMESTAMP created_at
+        TIMESTAMP first_response_at
+        TIMESTAMP resolved_at
+        TIMESTAMP closed_at
+        NUMBER created_date_key FK
+        NUMBER resolved_date_key FK
+        VARCHAR2 department_id FK
+        VARCHAR2 category_id FK
+        VARCHAR2 sla_policy_id FK
+        VARCHAR2 agent_id FK
+        VARCHAR2 priority
+        VARCHAR2 channel
+        VARCHAR2 status
+        NUMBER first_response_mins
+        NUMBER resolution_time_hrs
+        CHAR sla_response_met
+        CHAR sla_resolution_met
+        CHAR sla_breach_flag
+        CHAR first_contact_resolution
+        CHAR reopened_flag
+        NUMBER reassignment_count
+        NUMBER csat_score
+    }
+    FACT_ESCALATIONS {
+        VARCHAR2 escalation_id PK
+        VARCHAR2 ticket_id FK
+        VARCHAR2 from_tier
+        VARCHAR2 to_tier
+        TIMESTAMP escalated_at
+        NUMBER escalated_date_key FK
+        VARCHAR2 escalation_reason
+        VARCHAR2 escalated_by_agent_id FK
+        NUMBER handoff_delay_mins
+    }
+
+    DIM_DATE ||--o{ FACT_TICKETS : "created_date_key (role-playing)"
+    DIM_DATE ||--o{ FACT_TICKETS : "resolved_date_key (role-playing)"
+    DIM_DEPARTMENT ||--o{ FACT_TICKETS : "department_id"
+    DIM_CATEGORY ||--o{ FACT_TICKETS : "category_id"
+    DIM_SLA_POLICY ||--o{ FACT_TICKETS : "sla_policy_id"
+    DIM_AGENT ||--o{ FACT_TICKETS : "agent_id (nullable)"
+    FACT_TICKETS ||--o{ FACT_ESCALATIONS : "ticket_id"
+    DIM_DATE ||--o{ FACT_ESCALATIONS : "escalated_date_key"
+    DIM_AGENT ||--o{ FACT_ESCALATIONS : "escalated_by_agent_id"
