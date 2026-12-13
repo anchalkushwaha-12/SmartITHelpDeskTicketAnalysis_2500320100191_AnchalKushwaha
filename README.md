@@ -1,8 +1,8 @@
 # Smart IT Help-Desk Ticket Analysis and SLA Monitoring Dashboard
 
 **Domain:** Operations, IT and Supply Chain  
-**Author:** Anchal Kushwaha (Roll No. `2500320100008`) — B.Tech 2nd Year (Data Analytics)  
-**Repository / Project Slug:** `SmartITHelpDeskTicketAnalysis_2500320100008_AnchalKushwaha`
+**Author:** Anchal Kushwaha (Roll No. `2500320100191`) — B.Tech 2nd Year (Data Analytics)  
+**Repository / Project Slug:** `SmartITHelpDeskTicketAnalysis_2500320100191_AnchalKushwaha`
 
 ---
 
