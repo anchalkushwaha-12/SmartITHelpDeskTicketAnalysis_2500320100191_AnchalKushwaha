@@ -54,7 +54,7 @@ We generated a **6-table synthetic dataset** (`RANDOM_SEED = 42`, `2024-01-01` t
 
 ## 6. Project Architecture
 ```text
-SmartITHelpDeskTicketAnalysis_2500320100008_AnchalKushwaha/
+SmartITHelpDeskTicketAnalysis_2500320100191_AnchalKushwaha/
 ├── .streamlit/
 │   └── config.toml
 ├── app/
@@ -103,7 +103,7 @@ SmartITHelpDeskTicketAnalysis_2500320100008_AnchalKushwaha/
 ## 7. Installation & Setup
 ```bash
 git clone <your-repo-url>
-cd SmartITHelpDeskTicketAnalysis_2500320100008_AnchalKushwaha
+cd SmartITHelpDeskTicketAnalysis_2500320100191_AnchalKushwaha
 python -m venv .venv
 # Windows PowerShell:
 .venv\Scripts\Activate.ps1

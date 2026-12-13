@@ -2,7 +2,7 @@
 ## Smart IT Help-Desk Ticket Analysis and SLA Monitoring Dashboard
 
 **Version:** 1.0  
-**Project Slug:** `SmartITHelpDeskTicketAnalysis_2500320100008_AnchalKushwaha`  
+**Project Slug:** `SmartITHelpDeskTicketAnalysis_2500320100191_AnchalKushwaha`  
 **Domain:** Operations, IT and Supply Chain
 
 ---
@@ -45,7 +45,7 @@ The system covers end-to-end batch analytics for 24 months of IT service desk op
 
 ### 2.3 Assumptions, Dependencies, and Constraints
 - **Assumptions:** Data represents internal corporate IT support at a fictional enterprise (NexaCore Technologies); SLA targets are fixed per priority tier in `sla_policies.csv`.
-- **Dependencies:** Relative file paths require executing scripts/apps from the repository root (`SmartITHelpDeskTicketAnalysis_2500320100008_AnchalKushwaha/`).
+- **Dependencies:** Relative file paths require executing scripts/apps from the repository root (`SmartITHelpDeskTicketAnalysis_2500320100191_AnchalKushwaha/`).
 - **Constraints:** Live Oracle Database and Power BI Desktop may not be installed on every evaluation machine; therefore, Oracle SQL scripts must be self-contained and cleanly documented, and Power BI deliverables must include clean CSV exports, `.dax` measures, and exact step-by-step build instructions.
 
 ---
