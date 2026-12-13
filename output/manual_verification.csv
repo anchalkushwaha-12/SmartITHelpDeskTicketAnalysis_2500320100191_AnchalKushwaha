@@ -1,0 +1,6 @@
+category_name,evaluated_tickets,breached_tickets,manual_breach_rate_pct,pandas_breach_rate_pct,result
+Access & Identity,2741,516,18.83,18.83,PASS
+Cloud & Infrastructure,1036,792,76.45,76.45,PASS
+Hardware,2156,642,29.78,29.78,PASS
+Network & VPN,1993,1147,57.55,57.55,PASS
+Software,4997,1590,31.82,31.82,PASS

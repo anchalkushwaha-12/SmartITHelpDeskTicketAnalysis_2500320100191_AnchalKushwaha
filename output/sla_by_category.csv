@@ -1,0 +1,6 @@
+category_name,evaluated_tickets,breached_tickets,avg_resolution_hrs,sla_breach_rate_pct
+Cloud & Infrastructure,1036,792,25.03,76.45
+Network & VPN,1993,1147,25.04,57.55
+Software,4997,1590,21.44,31.82
+Hardware,2156,642,18.88,29.78
+Access & Identity,2741,516,16.8,18.83

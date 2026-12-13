@@ -1,0 +1,5 @@
+priority,evaluated_tickets,breached_tickets,avg_first_response_mins,avg_resolution_hrs,sla_breach_rate_pct
+P1 - Critical,817,566,12.59,5.76,69.28
+P2 - High,2603,1667,24.23,9.3,64.04
+P3 - Medium,6128,1931,74.34,18.44,31.51
+P4 - Low,3375,523,136.51,37.89,15.5

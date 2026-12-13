@@ -1,0 +1,30 @@
+source_table,record_id,foreign_key_field,invalid_fk_value,reason
+tickets,TKT-2024-01743,department_id,DEPT-99,department_id missing in departments lookup
+tickets,TKT-2024-02725,department_id,DEPT-99,department_id missing in departments lookup
+tickets,TKT-2024-07276,department_id,DEPT-99,department_id missing in departments lookup
+tickets,TKT-2025-00051,department_id,DEPT-99,department_id missing in departments lookup
+tickets,TKT-2025-01279,department_id,DEPT-99,department_id missing in departments lookup
+tickets,TKT-2025-02176,department_id,DEPT-99,department_id missing in departments lookup
+tickets,TKT-2025-03007,department_id,DEPT-99,department_id missing in departments lookup
+tickets,TKT-2025-03501,department_id,DEPT-99,department_id missing in departments lookup
+tickets,TKT-2025-04194,department_id,DEPT-99,department_id missing in departments lookup
+tickets,TKT-2025-04465,department_id,DEPT-99,department_id missing in departments lookup
+tickets,TKT-2025-04925,department_id,DEPT-99,department_id missing in departments lookup
+tickets,TKT-2025-05453,department_id,DEPT-99,department_id missing in departments lookup
+tickets,TKT-2025-05723,department_id,DEPT-99,department_id missing in departments lookup
+tickets,TKT-2025-05738,department_id,DEPT-99,department_id missing in departments lookup
+tickets,TKT-2025-07315,department_id,DEPT-99,department_id missing in departments lookup
+ticket_escalations,ESC-03644,ticket_id,TKT-2025-03007,parent ticket_id missing in cleaned tickets
+ticket_escalations,ESC-03645,ticket_id,TKT-2025-03007,parent ticket_id missing in cleaned tickets
+ticket_escalations,ESC-03810,ticket_id,TKT-2025-03501,parent ticket_id missing in cleaned tickets
+ticket_escalations,ESC-04325,ticket_id,TKT-2025-04925,parent ticket_id missing in cleaned tickets
+ticket_escalations,ESC-ORPHAN-001,ticket_id,TKT-ORPHAN-00001,parent ticket_id missing in cleaned tickets
+ticket_escalations,ESC-ORPHAN-002,ticket_id,TKT-ORPHAN-00002,parent ticket_id missing in cleaned tickets
+ticket_escalations,ESC-ORPHAN-003,ticket_id,TKT-ORPHAN-00003,parent ticket_id missing in cleaned tickets
+ticket_escalations,ESC-ORPHAN-004,ticket_id,TKT-ORPHAN-00004,parent ticket_id missing in cleaned tickets
+ticket_escalations,ESC-ORPHAN-005,ticket_id,TKT-ORPHAN-00005,parent ticket_id missing in cleaned tickets
+ticket_escalations,ESC-ORPHAN-006,ticket_id,TKT-ORPHAN-00006,parent ticket_id missing in cleaned tickets
+ticket_escalations,ESC-ORPHAN-007,ticket_id,TKT-ORPHAN-00007,parent ticket_id missing in cleaned tickets
+ticket_escalations,ESC-ORPHAN-008,ticket_id,TKT-ORPHAN-00008,parent ticket_id missing in cleaned tickets
+ticket_escalations,ESC-ORPHAN-009,ticket_id,TKT-ORPHAN-00009,parent ticket_id missing in cleaned tickets
+ticket_escalations,ESC-ORPHAN-010,ticket_id,TKT-ORPHAN-00010,parent ticket_id missing in cleaned tickets

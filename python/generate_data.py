@@ -1,0 +1,23 @@
+"""
+Entry-point Data Generator (python/generate_data.py).
+
+Generates the 6 interconnected raw IT help-desk CSV tables in data/raw/
+with fixed seed (42) and controlled data-quality defects, matching the
+project pipeline structure.
+
+Usage:
+    python python/generate_data.py
+"""
+
+from pathlib import Path
+import sys
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from scripts.generate_data import main
+
+
+if __name__ == "__main__":
+    main()

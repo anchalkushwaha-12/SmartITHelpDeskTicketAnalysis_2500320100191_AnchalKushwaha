@@ -1,0 +1,23 @@
+SMART IT HELP-DESK DATA QUALITY & MERGE REPORT
+=============================================
+Raw tickets loaded          : 15,120
+Clean tickets retained      : 14,985
+Raw escalations loaded      : 5,296
+Clean escalations retained  : 5,282
+Orphan FK records isolated  : 29
+SLA evaluated tickets       : 12,923
+Overall SLA Breach Rate     : 36.27%
+
+Applied Cleaning Rules:
+  - [categories] inconsistent_category_labels: 2 rows (Trimmed whitespace and normalized category_name casing to canonical title case)
+  - [tickets] duplicate_ticket_records: 120 rows (Removed 60 exact duplicates, then deduplicated 60 conflicting ticket_ids keeping highest non-null completeness and latest resolved_at)
+  - [tickets] mixed_date_formats: 260 rows (Parsed mixed DD/MM/YYYY, MM-DD-YYYY, and YYYY/MM/DD strings into ISO-8601 timestamps)
+  - [tickets] missing_and_inconsistent_priority: 230 rows (Normalized casing/typos and recovered missing priority from sla_policy_id lookup)
+  - [tickets] missing_inconsistent_or_invalid_channel: 273 rows (Standardized 155 noisy channel labels; mapped 95 missing and 23 invalid channels to 'Unknown' without deleting rows)
+  - [tickets] invalid_status_values: 22 rows (Mapped non-domain status values to 'Unknown' and excluded them from SLA outcome calculations)
+  - [tickets] inconsistent_flag_encodings: 420 rows (Normalized Yes/No/1/0/True/False/y/n encodings to canonical 'Y'/'N' while keeping NULLs)
+  - [tickets] negative_durations_and_inverted_dates: 65 rows (Cleared corrupted negative response/resolution durations and inverted timestamps to NULL)
+  - [tickets] impossible_numeric_outliers: 55 rows (Set out-of-range CSAT (19), invalid reassignment_count (18), and extreme resolution_time_hrs >2160h (18) to NULL)
+  - [tickets] missing_reassignment_count_preserved: 70 rows (Retained missing reassignment_count as NULL (Int64) instead of imputing 0)
+  - [tickets, ticket_escalations] orphan_foreign_keys: 44 rows (Excluded 15 tickets with invalid department_id and 14 orphan escalations; nulled 15 invalid nullable agent_ids)
+  - [tickets] legitimate_unresolved_nulls_preserved: 1989 rows (Verified Open/In Progress/Pending Vendor/Cancelled rows retain NULL outcomes and are not imputed as 0)
